@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: springboot-webmvc
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+info:
+  application:
+    name: springboot-webmvc
+    description: Spring Boot Web MVC Application
