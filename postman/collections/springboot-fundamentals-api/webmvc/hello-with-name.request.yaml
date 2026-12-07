@@ -1,0 +1,8 @@
+$kind: http-request
+name: Hello with name
+url: '{{webmvc_url}}/api/v1/hello?name=World'
+method: GET
+order: 2000
+queryParams:
+  - key: name
+    value: World

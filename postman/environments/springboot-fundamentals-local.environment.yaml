@@ -1,0 +1,12 @@
+name: springboot-fundamentals-local
+values:
+  - key: webmvc_url
+    value: 'http://localhost:8080'
+  - key: gateway_url
+    value: 'http://localhost:8080'
+  - key: user_service_url
+    value: 'http://localhost:8081'
+  - key: customer_service_url
+    value: 'http://localhost:8082'
+  - key: mock
+    value: ''

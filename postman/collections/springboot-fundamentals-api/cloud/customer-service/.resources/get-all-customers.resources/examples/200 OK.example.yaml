@@ -1,0 +1,19 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{customer_service_url}}/api/customers'
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [
+        { "id": 1, "name": "Acme Corp", "email": "contact@acme.example.com", "active": true },
+        { "id": 2, "name": "Globex Inc", "email": "info@globex.example.com", "active": true },
+        { "id": 3, "name": "Initech", "email": "hello@initech.example.com", "active": false }
+      ]

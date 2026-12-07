@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get all users
+url: '{{user_service_url}}/api/users'
+method: GET
+order: 1000
