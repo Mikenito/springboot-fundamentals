@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+
+  - job_name: 'spring-boot-fundamentals'
+
+    scrape_interval: 1s
+
+    metrics_path: '/actuator/prometheus'
+
+    static_configs:
+      - targets:
+          - 'host.docker.internal:8081'
+        labels:
+          group: 'user-service'
+
+      - targets:
+          - 'host.docker.internal:8082'
+        labels:
+          group: 'customer-service'
