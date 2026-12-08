@@ -48,4 +48,38 @@ When a Spring Boot application starts, several key steps occur to initialize the
 7. **DispatcherServlet Setup**: Spring Boot sets up the `DispatcherServlet`, which acts as the front controller for handling incoming requests. It receives requests, delegates them to the appropriate controllers, and manages the request-response lifecycle.
 8. **Application Ready**: Once the application context is fully initialized, the application is considered ready to handle requests. The embedded server is running, and the application can respond to incoming HTTP requests.
 
+## Run and test
 
+This is a standalone Maven project requiring JDK 21. From this directory, run:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+.\mvnw.cmd test
+```
+
+The application listens on port `8080` by default. Override it with Spring Boot's `SERVER_PORT` environment variable, for example `$env:SERVER_PORT = "8085"` in PowerShell.
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/hello` | Returns a welcome JSON response |
+| `GET` | `/api/v1/hello?name=World` | Returns a personalized welcome response |
+| `GET` | `/actuator/health` | Health status |
+| `GET` | `/actuator/info` | Application information |
+
+Only the health and info Actuator endpoints are exposed over HTTP in this module's configuration. Try the application with:
+
+```powershell
+curl.exe http://localhost:8080/api/v1/hello
+curl.exe "http://localhost:8080/api/v1/hello?name=World"
+```
+
+## Tools and configuration
+
+- **JDK 21** runs and compiles the application.
+- **Maven Wrapper** runs the repository-pinned Maven version; a separate Maven install is not required.
+- **Postman** is optional; the root `postman` directory contains a request for both hello routes.
+- **IntelliJ IDEA** or another Java IDE is optional.
+
+There are no module-specific environment variables other than `SERVER_PORT`. See the [workspace README](../../../README.md) for shared setup and build details.
