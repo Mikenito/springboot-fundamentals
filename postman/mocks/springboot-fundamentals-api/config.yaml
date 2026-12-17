@@ -1,0 +1,13 @@
+id: 7c1f4e2a-3b9d-4a6e-8f15-2d0b9a6c4e71
+version: 1
+name: springboot-fundamentals-api
+protocol: http
+port: 4500
+autoRestartOnChange: true
+logging:
+  level: verbose
+  showBody: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

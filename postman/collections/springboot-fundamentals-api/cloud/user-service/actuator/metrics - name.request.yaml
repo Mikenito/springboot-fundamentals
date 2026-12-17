@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{user_service_url}}/actuator/metrics/process.cpu.time"
+method: GET
+order: 1936

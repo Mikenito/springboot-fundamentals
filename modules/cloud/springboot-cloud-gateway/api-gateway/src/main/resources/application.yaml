@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+#          and inbound request is routed to the appropriate service based on the route configuration
+#          the request needs to match the predicates defined for each route
+#          i.e. the request path, method, headers, cookies, etc.
+          routes:
+            - id: user-service
+              uri: ${USER_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/users/**, /api/users/user
+                - Method=GET
+#                - Cookie=SESSION, JSESSIONID
+#                - Header=X-Request-Id, \d+
+#              StripPrefix=1 will remove the first segment of the path before forwarding the request to the downstream service
+#              i.e. /api/users/user will be forwarded to the user-service as /users/user
+              filters:
+                - RewritePath=/public/api/users/?(?<segment>.*), /api/users/$\{segment}
+#                - StripPrefix=1
+
+            - id: customer-service
+              uri: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/customers/**
+
+            - id: payment-service
+              uri: ${PAYMENT_SERVICE_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/payments/**

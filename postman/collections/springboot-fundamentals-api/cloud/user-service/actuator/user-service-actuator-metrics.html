@@ -1,0 +1,50 @@
+<div style="padding:var(--spacing-m)"><h2>user-service /actuator/metrics</h2>
+    <p class="small" id="cap"></p>
+    <div id="bars" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div>
+    <input id="q" placeholder="Search metrics..." aria-label="Search metrics"
+           style="width:100%;padding:6px;margin-bottom:8px;border:1px solid var(--border-color-default);background:var(--background-color-secondary);color:var(--content-color-primary)">
+    <div id="list" style="max-height:260px;overflow-y:auto"></div>
+</div>
+<script>
+    var names = ["application.ready.time", "application.started.time", "disk.free", "disk.total", "executor.active", "executor.completed", "executor.pool.core", "executor.pool.max", "executor.pool.size", "executor.queue.remaining", "executor.queued", "http.server.requests", "jvm.buffer.count", "jvm.buffer.memory.used", "jvm.buffer.total.capacity", "jvm.classes.loaded", "jvm.classes.loaded.count", "jvm.classes.unloaded", "jvm.compilation.time", "jvm.gc.live.data.size", "jvm.gc.max.data.size", "jvm.gc.memory.allocated", "jvm.gc.memory.promoted", "jvm.gc.overhead", "jvm.info", "jvm.memory.committed", "jvm.memory.max", "jvm.memory.usage.after.gc", "jvm.memory.used", "jvm.memory.used_after_last_gc", "jvm.threads.daemon", "jvm.threads.live", "jvm.threads.peak", "jvm.threads.started", "jvm.threads.states", "logback.events", "process.cpu.time", "process.cpu.usage", "process.start.time", "process.uptime", "system.cpu.count", "system.cpu.usage", "tomcat.sessions.active.current", "tomcat.sessions.active.max", "tomcat.sessions.alive.max", "tomcat.sessions.created", "tomcat.sessions.expired", "tomcat.sessions.rejected"];
+    var g = {}, sel = null;
+    names.forEach(function (n) {
+        var k = n.split('.')[0];
+        g[k] = (g[k] || 0) + 1
+    });
+    var keys = Object.keys(g).sort(function (a, b) {
+        return g[b] - g[a]
+    });
+    var pal = ['#4e79a7', '#f28e2b', '#59a14f', '#b07aa1', '#76b7b2', '#edc948', '#e15759', '#9c755f'];
+    document.getElementById('cap').textContent = names.length + ' metrics in ' + keys.length + ' groups (status 200). Click a group to filter.';
+
+    function render() {
+        var q = document.getElementById('q').value.toLowerCase();
+        var b = document.getElementById('bars');
+        b.innerHTML = '';
+        var mx = g[keys[0]];
+        keys.forEach(function (k, i) {
+            var d = document.createElement('button');
+            d.style.cssText = 'flex:1 1 90px;text-align:left;padding:6px;border:2px solid ' + (sel === k ? 'var(--content-color-primary)' : 'var(--border-color-default)') + ';background:var(--background-color-secondary);color:var(--content-color-primary);cursor:pointer';
+            d.innerHTML = '<b>' + k + '</b> ' + g[k] + '<div style="height:6px;margin-top:4px;width:' + (g[k] / mx * 100) + '%;background:' + pal[i % 8] + '"></div>';
+            d.onclick = function () {
+                sel = sel === k ? null : k;
+                render()
+            };
+            b.appendChild(d)
+        });
+        var l = document.getElementById('list');
+        l.innerHTML = '';
+        names.filter(function (n) {
+            return (!sel || n.split('.')[0] === sel) && n.toLowerCase().indexOf(q) > -1
+        }).forEach(function (n) {
+            var r = document.createElement('div');
+            r.style.cssText = 'padding:3px 6px;border-bottom:1px solid var(--border-color-default);font-family:monospace';
+            r.textContent = n;
+            l.appendChild(r)
+        })
+    }
+
+    document.getElementById('q').oninput = render;
+    render();
+</script>

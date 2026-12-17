@@ -1,0 +1,13 @@
+workspace:
+  id: 901cdd61-b440-4cb6-82c0-dfa8f33b3934
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/springboot-fundamentals: 5872511-497badeb-7838-4adc-b2b2-11531da92e33
+    ../postman/collections/springboot-fundamentals-api: 5872511-2e2edd20-2882-4892-81d9-a83400bd85bc
+  environments:
+    ../postman/environments/springboot-fundamentals-local.environment.yaml: 5872511-a5a9044b-bb3a-4a38-bb3c-97c9cf0a4d33
+  globals:
+    ../postman/globals/workspace.globals.yaml: 33665b29-b610-47df-8f44-46806298b26d

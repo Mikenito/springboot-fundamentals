@@ -1,0 +1,5 @@
+$kind: http-request
+name: Hello
+url: '{{webmvc_url}}/api/v1/hello'
+method: GET
+order: 1000

@@ -33,3 +33,16 @@ build/
 .vscode/
 
 *.Zone.Identifier
+
+### Local environment and runtime data ###
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/docker/data/
+*.log
+hs_err_pid*.log
+*.hprof
+.DS_Store
+Thumbs.db
+desktop.ini

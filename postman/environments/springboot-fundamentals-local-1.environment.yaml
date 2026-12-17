@@ -1,0 +1,10 @@
+name: springboot-fundamentals-local
+values:
+  - key: webmvc_url
+    value: ''
+  - key: gateway_url
+    value: ''
+  - key: user_service_url
+    value: ''
+  - key: customer_service_url
+    value: ''

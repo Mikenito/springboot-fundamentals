@@ -1,0 +1,5 @@
+$kind: http-request
+name: Gateway - Get all customers
+url: '{{gateway_url}}/api/customers'
+method: GET
+order: 4000
