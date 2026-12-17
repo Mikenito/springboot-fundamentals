@@ -1,14 +1,21 @@
 # API Gateway
 
+<div align="center">
+
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Cloud](https://img.shields.io/badge/Spring-Cloud%20Gateway-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-cloud-gateway)
+
+</div>
+
 Spring Cloud Gateway MVC routes requests to the user and customer services. It is an independent Spring Boot application and listens on port `8080` by default.
 
 ## Run and test
 
 This project targets Java 21. From this directory:
 
-```powershell
-.\mvnw.cmd spring-boot:run
-.\mvnw.cmd test
+```bash
+./mvnw spring-boot:run
+./mvnw test
 ```
 
 For host execution, start the target services on ports `8081` and `8082` first. The gateway defaults to `localhost` URLs for host-based development. When using Docker Compose, the Compose service definition overrides the URLs with Docker network names.
@@ -23,10 +30,10 @@ For host execution, start the target services on ports `8081` and `8082` first. 
 
 `USER_SERVICE_URL`, `CUSTOMER_SERVICE_URL`, and `PAYMENT_SERVICE_URL` override the corresponding destination URLs. Example for the Windows host:
 
-```powershell
-$env:USER_SERVICE_URL = "http://localhost:8081"
-$env:CUSTOMER_SERVICE_URL = "http://localhost:8082"
-.\mvnw.cmd spring-boot:run
+```bash
+export USER_SERVICE_URL="http://localhost:8081"
+export CUSTOMER_SERVICE_URL="http://localhost:8082"
+./mvnw spring-boot:run
 ```
 
 Inside Docker, use the Compose service names, for example `http://user-service:8081`; do not use `localhost` for a sibling container. The root cloud module's Compose file supplies the user and customer URLs.

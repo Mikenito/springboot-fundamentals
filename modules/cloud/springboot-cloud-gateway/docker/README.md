@@ -1,6 +1,14 @@
-# Prometheus and Grafana for the cloud services
+# Prometheus and Grafana for the Cloud Services
 
-This directory contains a separate Docker Compose stack for Prometheus and Grafana. Prometheus scrapes the user and customer Actuator endpoints on the Windows host. Start the cloud services first so their host ports are available.
+<div align="center">
+
+[![Prometheus](https://img.shields.io/badge/Prometheus-9090-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](http://localhost:9090)
+[![Grafana](https://img.shields.io/badge/Grafana-3000-F46800?style=for-the-badge&logo=grafana&logoColor=white)](http://localhost:3000)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+
+</div>
+
+This directory contains a separate Docker Compose stack for Prometheus and Grafana. Prometheus scrapes the user and customer Actuator endpoints on the Linux host. Start the cloud services first so their host ports are available.
 
 ## Files
 
@@ -16,7 +24,7 @@ The Prometheus configs use the `/actuator/prometheus` path. The services need Ac
 
 From this directory:
 
-```powershell
+```bash
 docker compose -f docker-compose-observability.yaml up -d
 docker compose -f docker-compose-observability.yaml ps
 docker compose -f docker-compose-observability.yaml logs -f prometheus
@@ -27,13 +35,13 @@ Open Prometheus at `http://localhost:9090`. On **Status → Targets**, both serv
 
 Open Grafana at `http://localhost:3000`. Add a Prometheus data source with URL `http://prometheus:9090` (the Compose service name, from within the Compose network). The Compose file sets `GF_SECURITY_ADMIN_USER=admin` and `GF_SECURITY_ADMIN_PASSWORD=admin`; use only for local learning and change before any broader use.
 
-## Host and WSL networking
+## Linux Host Networking
 
 For Docker Desktop on Windows, `host.docker.internal` resolves to the Windows host. Confirm the application endpoints are available before checking Prometheus:
 
-```powershell
-curl.exe http://localhost:8081/actuator/prometheus
-curl.exe http://localhost:8082/actuator/prometheus
+```bash
+curl http://localhost:8081/actuator/prometheus
+curl http://localhost:8082/actuator/prometheus
 ```
 
 If Prometheus runs in WSL rather than Docker, use `winhost-prometheus.yml` with the Prometheus `--config.file` option. Replace `<WINHOST_IP>` with the host address reachable from WSL. In WSL, the default gateway can often be found with:

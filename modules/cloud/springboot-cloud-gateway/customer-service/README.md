@@ -1,4 +1,12 @@
-# Customer service
+# Customer Service
+
+<div align="center">
+
+[![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring WebFlux](https://img.shields.io/badge/Spring-WebFlux-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://docs.spring.io/spring-framework/reference/web/webflux.html)
+[![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](https://prometheus.io/)
+
+</div>
 
 The customer service is a sample Spring Boot WebFlux application returning in-memory customer data. It listens on port `8082` by default and is reachable through the gateway at `/api/customers/**`.
 
@@ -6,9 +14,9 @@ The customer service is a sample Spring Boot WebFlux application returning in-me
 
 The Maven project targets Java 17 and also runs on Java 21. From this directory:
 
-```powershell
-.\mvnw.cmd spring-boot:run
-.\mvnw.cmd test
+```bash
+./mvnw spring-boot:run
+./mvnw test
 ```
 
 Set `SERVER_PORT` to override the listening port. No service-specific environment variables are required.

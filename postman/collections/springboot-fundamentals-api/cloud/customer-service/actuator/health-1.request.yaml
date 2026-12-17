@@ -1,5 +1,5 @@
 $kind: http-request
 name: health
-url: "{{user_service_url}}/actuator/health"
+url: "{{customer_service_url}}/actuator/health"
 method: GET
 order: 2708

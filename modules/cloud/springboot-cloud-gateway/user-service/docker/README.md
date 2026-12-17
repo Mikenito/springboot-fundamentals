@@ -1,6 +1,13 @@
-# User-service monitoring stack
+# User-Service Monitoring Stack
 
-This directory contains an alternative Prometheus and Grafana Docker Compose stack for monitoring the user service running on the Windows host. It is separate from the cloud module's multi-service observability stack.
+<div align="center">
+
+[![Prometheus](https://img.shields.io/badge/Prometheus-9090-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](http://localhost:9090)
+[![Grafana](https://img.shields.io/badge/Grafana-3000-F46800?style=for-the-badge&logo=grafana&logoColor=white)](http://localhost:3000)
+
+</div>
+
+This directory contains an alternative Prometheus and Grafana Docker Compose stack for monitoring the user service running on the Linux host. It is separate from the cloud module's multi-service observability stack.
 
 ## Files
 
@@ -12,15 +19,15 @@ This directory contains an alternative Prometheus and Grafana Docker Compose sta
 
 The user service must be running on port `8081` with Actuator and Micrometer's Prometheus registry enabled. Check the endpoint directly:
 
-```powershell
-curl.exe http://localhost:8081/actuator/prometheus
+```bash
+curl http://localhost:8081/actuator/prometheus
 ```
 
 ## Start and stop
 
 Run these commands from this directory:
 
-```powershell
+```bash
 docker compose up -d
 docker compose ps
 docker compose logs -f prometheus

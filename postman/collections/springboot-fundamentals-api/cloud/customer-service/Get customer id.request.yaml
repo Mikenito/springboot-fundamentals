@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{customer_service_url}}/api/customers"
+url: "{{customer_service_url}}/api/customers/1"
 method: GET
 examples: .resources/Get customer id.resources/examples
 order: 1742
