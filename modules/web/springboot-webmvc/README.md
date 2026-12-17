@@ -1,6 +1,14 @@
-# Springboot MVC Fundamentals
+# Spring Boot MVC Fundamentals
 
-### This is a Spring Boot MVC project that demonstrates the fundamentals of building a web application using Spring Boot and Spring MVC.
+<div align="center">
+
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20MVC-4.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-framework)
+[![Actuator](https://img.shields.io/badge/Actuator-Enabled-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
+
+</div>
+
+A Spring Boot MVC project demonstrating application startup, component scanning, auto-configuration, REST controllers, and embedded servers.
 
 ## Concepts
 
@@ -47,5 +55,4 @@ When a Spring Boot application starts, several key steps occur to initialize the
 6. **Embedded Server Initialization**: If the application is a web application, Spring Boot initializes the embedded server (such as Tomcat, Jetty, or Undertow) and configures it to handle incoming HTTP requests. The server is started and listens for requests on the specified port.
 7. **DispatcherServlet Setup**: Spring Boot sets up the `DispatcherServlet`, which acts as the front controller for handling incoming requests. It receives requests, delegates them to the appropriate controllers, and manages the request-response lifecycle.
 8. **Application Ready**: Once the application context is fully initialized, the application is considered ready to handle requests. The embedded server is running, and the application can respond to incoming HTTP requests.
-
 

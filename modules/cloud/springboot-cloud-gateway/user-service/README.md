@@ -1,4 +1,12 @@
-# User service
+# User Service
+
+<div align="center">
+
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring-Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](https://prometheus.io/)
+
+</div>
 
 The user service is a sample Spring Boot MVC application returning in-memory user data. It listens on port `8081` by default and is reachable through the gateway at `/api/users/**`.
 
@@ -6,9 +14,9 @@ The user service is a sample Spring Boot MVC application returning in-memory use
 
 This project targets Java 21. From this directory:
 
-```powershell
-.\mvnw.cmd spring-boot:run
-.\mvnw.cmd test
+```bash
+./mvnw spring-boot:run
+./mvnw test
 ```
 
 Set `SERVER_PORT` to override the listening port. No service-specific environment variables are required.

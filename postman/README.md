@@ -1,6 +1,16 @@
-# Postman collections
+# Postman Collections
 
-The `collections` directory contains requests for the Spring MVC and cloud applications. `environments` contains local URL variables and blank environment templates. These files use Postman's Native Git resource format; use Postman's local-folder/Git integration rather than importing individual YAML files as Postman Collection JSON.
+<div align="center">
+
+[![Postman](https://img.shields.io/badge/Postman-API%20Collections-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
+[![Native Git](https://img.shields.io/badge/Format-Native%20Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://learning.postman.com/docs/use/native-git/sync/)
+
+</div>
+
+The `collections` directory contains requests for the Spring MVC and cloud applications. `environments` contains local URL variables and blank environment templates.
+
+> [!IMPORTANT]
+> These files use Postman's Native Git resource format. Use Postman's local-folder/Git integration rather than importing individual YAML files as Collection JSON.
 
 ## Open and use the collections in Postman
 
@@ -11,7 +21,7 @@ Use the Postman desktop app with Native Git support:
 3. Select the `springboot-fundamentals-local` environment from the environment selector in the top-right of the workbench.
 4. Start the relevant Spring Boot app(s), open a request, and select **Send**.
 
-The local environment currently defines:
+### Local variables
 
 | Variable | Default | Used for |
 |---|---|---|
@@ -20,7 +30,7 @@ The local environment currently defines:
 | `user_service_url` | `http://localhost:8081` | Direct user-service requests |
 | `customer_service_url` | `http://localhost:8082` | Direct customer-service requests |
 
-The MVC app and gateway both use port `8080`, so run only one on that port at a time. The direct service URLs work when services run on the Windows host or when their ports are published by Docker Compose. Requests to the gateway use `gateway_url`; direct service requests bypass it and are useful for diagnosing routing problems.
+The MVC app and gateway both use port `8080`, so run only one on that port at a time. Direct service URLs work when services run locally or when Docker Compose publishes their ports.
 
 The other environment files are templates: `springboot-fundamentals-local-1.environment.yaml` and `springboot-fundamentals-local-2.environment.yaml` are blank local environments, and `springboot-fundamentals-mock.environment.yaml` is a blank mock environment. Set their base URL values before using requests that reference them.
 
@@ -30,7 +40,7 @@ The root `.postman/resources.yaml` maps local collection and environment paths t
 
 The resource IDs are workspace-specific. Don't replace them with a personal workspace mapping in a shared change. If you don't have access to the mapped workspace, you can still work with the collection files locally; connect them to a workspace you control only if you intend to change the mapping.
 
-For Postman's current UI and Native Git instructions, see [Import data into Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/) and [Sync local and cloud elements with Native Git](https://learning.postman.com/docs/use/native-git/sync/).
+For current UI and Native Git instructions, see [Import data into Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/) and [Sync local and cloud elements with Native Git](https://learning.postman.com/docs/use/native-git/sync/).
 
 ## Add or update requests
 
