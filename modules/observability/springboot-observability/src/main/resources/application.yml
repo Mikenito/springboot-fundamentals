@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: springboot-observability
+
+server:
+  port: 8080
+
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        greeting.service: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  info:
+    env:
+      enabled: true
+    defaults:
+      enabled: true
+    os:
+      enabled: true
+  observations:
+    annotations:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+          - prometheus
+          - loggers
+
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+        add-additional-paths: true
+      group:
+        readiness:
+          include:
+            - readinessState
+        liveness:
+          include:
+            - livenessState
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+    resource-attributes:
+      deployment.environment: dev
+      service.namespace: observability
+      service.version: 1.0.0
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  tracing:
+    sampling:
+      probability: 1.0
+info:
+  app:
+    name: ${spring.application.name}
+    description: Spring Boot Observability Application
+    version: 1.0.0
+logging:
+#  structured:
+#    format:
+#      console: logstash
+# This allows you to increase application-level logging without making every framework component too verbose
+  level:
+    root: info
+    co.za.learn.springbootcloud.springbootobservability: debug
+    org.springframework.web: info
