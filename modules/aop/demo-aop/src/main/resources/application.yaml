@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: demo-aop
+  aop:
+    auto: true
+#    proxy-target-class: true
