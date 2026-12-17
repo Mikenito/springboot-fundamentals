@@ -10,10 +10,22 @@
 [![Grafana](https://img.shields.io/badge/Grafana-Dashboards-F46800?style=for-the-badge&logo=grafana&logoColor=white)](https://grafana.com/)
 
 <img src="https://skillicons.dev/icons?i=java,spring,maven,docker,postman,prometheus,grafana,idea,linux,kubernetes" alt="Technology icons" />
-
-**A practical workspace for learning Spring Boot, Spring MVC, Security, AOP, Cloud Gateway, Actuator, and observability.**
-
 </div>
+
+**A practical workspace for learning Spring Boot Concepts:** 
+* Spring MVC
+* Security
+* AOP
+* Cloud Gateway
+* Actuator and observability.
+* Spring Data
+
+The workspace also combines a mixture of Software Dev tools such as
+* Docker
+* Kubernetes
+* Prometheus
+* Grafana
+* OpenTelemetry
 
 ## Learning Modules
 
@@ -25,33 +37,11 @@
 | [`demo-aop`](modules/aop/demo-aop) | Aspect-oriented programming with Spring |
 | [`springboot-observability`](modules/observability/springboot-observability) | Actuator, health, metrics, and Prometheus |
 | [`api-gateway`](modules/cloud/springboot-cloud-gateway/api-gateway) | Spring Cloud Gateway routes |
-| [`user-service`](modules/cloud/springboot-cloud-gateway/user-service) | User API, health indicators, and metrics |
-| [`customer-service`](modules/cloud/springboot-cloud-gateway/customer-service) | Customer API and Prometheus metrics |
 | [`docker`](modules/cloud/springboot-cloud-gateway/docker) | Prometheus and Grafana Compose setup |
 | [`postman`](postman) | API collections and local/mock environments |
 
 > [!NOTE]
 > Each directory containing a `pom.xml` is an independent Maven project. The root project does not aggregate or build the modules underneath it.
-
-## Cloud Architecture
-
-```text
-Client
-  │
-  ▼
-API Gateway :8080
-  ├── /api/users/**     → User Service :8081
-  └── /api/customers/** → Customer Service :8082
-                                    │
-                                    ▼
-                    Actuator Prometheus metrics
-                                    │
-                                    ▼
-                         Prometheus :9090
-                                    │
-                                    ▼
-                           Grafana :3000
-```
 
 ## Prerequisites
 
@@ -106,11 +96,10 @@ cd modules/observability/springboot-observability
 ./mvnw spring-boot:run
 ```
 
-The observability application is available at:
+The observability in the applications is available at:
 
-- `http://localhost:8080`
-- `http://localhost:8080/actuator/health`
-- `http://localhost:8080/actuator/prometheus`
+- `http://{host}:8080/actuator/health`
+- `http://{host}:8080/actuator/prometheus`
 
 The root application, MVC application, security application, gateway, and observability application use port `8080` by default. Run applications separately unless you configure different ports.
 
@@ -118,17 +107,19 @@ The root application, MVC application, security application, gateway, and observ
 
 Start all cloud services:
 
+Navigate to the respective module and locate the `infrastructure/docker` directory then run the services using 
+
 ```bash
-docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml up -d --build
+docker compose -f ./docker-compose.yaml up -d --build
 ```
 
 Check the running services:
 
 ```bash
-docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml ps
+docker compose -f ./docker-compose.yaml ps
 ```
 
-Available services:
+Example of available services in api-gateway module:
 
 | Service | URL |
 |---|---|
@@ -139,7 +130,7 @@ Available services:
 Stop the stack:
 
 ```bash
-docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml down
+docker compose -f ./docker-compose.yaml down
 ```
 
 ## Start Monitoring
@@ -147,7 +138,7 @@ docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml dow
 Start the monitoring stack:
 
 ```bash
-docker compose -f modules/cloud/springboot-cloud-gateway/docker/docker-compose-observability.yaml up -d
+docker compose -f ./docker-compose-observability.yaml up -d
 ```
 
 | Tool | URL |
@@ -158,6 +149,7 @@ docker compose -f modules/cloud/springboot-cloud-gateway/docker/docker-compose-o
 Grafana defaults to `admin` / `admin`. Change these credentials before using the stack outside local development.
 
 ## Environment Variables
+Example of Environment Variables to be passed into the docker containers at runtime. 
 
 | Variable | Purpose | Default |
 |---|---|---|
@@ -169,15 +161,7 @@ Grafana defaults to `admin` / `admin`. Change these credentials before using the
 | `GF_SECURITY_ADMIN_USER` | Grafana admin username | `admin` |
 | `GF_SECURITY_ADMIN_PASSWORD` | Grafana admin password | `admin` |
 
-Run the gateway on Linux by setting its dependencies:
 
-```bash
-export USER_SERVICE_URL="http://localhost:8081"
-export CUSTOMER_SERVICE_URL="http://localhost:8082"
-
-cd modules/cloud/springboot-cloud-gateway/api-gateway
-./mvnw spring-boot:run
-```
 
 Do not use `localhost` as a dependency URL from inside a container. Containers refer to themselves through `localhost`; use Compose service names such as `user-service` on the Compose network.
 

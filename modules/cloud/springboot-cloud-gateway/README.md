@@ -10,6 +10,33 @@
 
 This module contains three independent Spring Boot applications: an API gateway, a user service, and a customer service. The gateway routes HTTP requests to the services. The services return sample data and expose Actuator/Micrometer metrics for monitoring.
 
+| Module | Description | 
+|---|---|
+| [`api-gateway`](modules/cloud/springboot-cloud-gateway/api-gateway) | Spring Cloud Gateway routes |
+| [`user-service`](modules/cloud/springboot-cloud-gateway/user-service) | User API, health indicators, and metrics |
+| [`customer-service`](modules/cloud/springboot-cloud-gateway/customer-service) | Customer API and Prometheus metrics |
+
+## Cloud Architecture
+
+```text
+Client
+  │
+  ▼
+API Gateway :8080
+  ├── /api/users/**     → User Service :8081
+  └── /api/customers/** → Customer Service :8082
+                                    │
+                                    ▼
+                    Actuator Prometheus metrics
+                                    │
+                                    ▼
+                         Prometheus :9090
+                                    │
+                                    ▼
+                           Grafana :3000
+```
+
+
 ## Applications and ports
 
 | Application | Default host port | Main endpoints |
@@ -43,6 +70,16 @@ From the repository root:
 ```bash
 docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml up -d --build
 docker compose -f modules/cloud/springboot-cloud-gateway/docker-compose.yaml ps
+```
+
+Run the gateway on Linux by setting its dependencies:
+
+```bash
+export USER_SERVICE_URL="http://localhost:8081"
+export CUSTOMER_SERVICE_URL="http://localhost:8082"
+
+cd modules/cloud/springboot-cloud-gateway/api-gateway
+./mvnw spring-boot:run
 ```
 
 The Compose network injects these base URLs into the gateway:
