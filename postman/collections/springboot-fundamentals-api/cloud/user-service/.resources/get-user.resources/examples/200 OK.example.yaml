@@ -1,0 +1,15 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{user_service_url}}/api/users/user'
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      { "id": 1, "username": "user", "email": "user@example.com", "role": "USER" }

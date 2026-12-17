@@ -1,0 +1,5 @@
+$kind: http-request
+name: actuator
+url: "{{user_service_url}}/actuator"
+method: GET
+order: 3997212052817220

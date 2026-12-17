@@ -1,0 +1,5 @@
+$kind: http-request
+name: actuator
+url: "{{customer_service_url}}/actuator"
+method: GET
+order: 1627

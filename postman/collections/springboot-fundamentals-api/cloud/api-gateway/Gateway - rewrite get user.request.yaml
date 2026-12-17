@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{gateway_url}}/api/users/1"
+method: GET
+examples: .resources/Gateway - rewrite get user.resources/examples
+order: 3000
+headers:
+  X-Request-Id: "12345"
+  Cookie: SESSION=JSESSIONID

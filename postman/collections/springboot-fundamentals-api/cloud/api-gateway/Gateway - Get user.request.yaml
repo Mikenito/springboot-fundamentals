@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{gateway_url}}/api/users/user"
+method: GET
+headers:
+  X-Request-Id: "12345"
+  Cookie: SESSION=JSESSIONID
+order: 2311

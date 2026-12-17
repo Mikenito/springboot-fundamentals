@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get all customers
+url: '{{customer_service_url}}/api/customers'
+method: GET
+order: 2000
