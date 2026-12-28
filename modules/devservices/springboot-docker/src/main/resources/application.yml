@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: springboot-docker
+  docker:
+    compose:
+      file:
+        - ./modules/devservices/springboot-docker/compose.yaml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+          - prometheus
+          - loggers
+  otlp:
+    metrics:
+      export:
+        enabled: true
+        step: 1s
+  opentelemetry:
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+    resource-attributes:
+#      service.instance.id: ${random.uuid} # this helps solve the empty JVM Overview dashboard
+      service.instance.id: springboot-docker # this helps solve the empty JVM Overview dashboard
+
+logging:
+  level:
+    io.micrometer.registry.otlp: DEBUG
